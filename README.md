@@ -1,31 +1,41 @@
 # zaki-zzz
 
-I build tools for checking files, code and research results locally. Try these three examples with the included data. [简体中文](README.zh-CN.md)
+I build local tools to test how batching affects model decisions, check the numbers in papers and resume interrupted file transfers. [简体中文](https://github.com/zaki-zzz/zaki-zzz/blob/main/README.zh-CN.md)
 
-![Three examples. 43 paths missing from a final diff, 32 MiB left to send, and 135 pairings where B loses the lead.](field-notes.svg)
+<picture>
+  <source media="(max-width: 640px)" srcset="compact.svg">
+  <img src="cases.svg" alt="Veritas found 104 reversals missed by nine rounds. BylineScope has three rows that agree in pairs but share no total in the tested range. LanMend reused 33,253,132 bytes.">
+</picture>
 
-### Start with a question
+### [Veritas](https://github.com/zaki-zzz/Veritas-Context-Lab) · Can a different pairing change the winner?
 
-**[Which files disappeared from the final diff?](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=requests-pr-6986)**<br>
-[RepoMuseum](https://github.com/zaki-zzz/RepoMuseum) replays four commits in Requests #6986. Of 108 paths touched, 43 are absent from the final diff. Follow a violet arc to find the same bytes at another path.
+[Replay question 62](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=en&item=62). B leads in nine rounds that cover every pair. In pairing 235, C wins. The same pairs can appear together in different ways.
 
-**[Can you finish a 256 MiB transfer with 31 MiB left in your budget?](https://zaki-zzz.github.io/LanMend/move/?en&case=both)**<br>
-[LanMend](https://github.com/zaki-zzz/LanMend) finds 224 MiB of reusable blocks across two folders after counting overlaps once. Raise the limit to **32 MiB** to see what changes. The browser demo only calculates sizes.
+On [1,000 held-out questions](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/ec53244b614ad089b85598a4fd1ae2da2bc32587/PRIMARY.md), Qwen INT8's initial choice could lose on 503. Nine rounds missed 104 of those cases. The FP32 control had no reversals on this set. [How the algorithm finds a counterexample](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/ec53244b614ad089b85598a4fd1ae2da2bc32587/MATCHING.md)
 
-**[Can a different batch pairing change the answer?](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=en&item=62)**<br>
-[Veritas Context Lab](https://github.com/zaki-zzz/Veritas-Context-Lab) replays Qwen INT8 scores on calibration question 62. B leads in all nine fixed rounds but loses in 135 of the 945 possible pairings for this question. [All experiments](https://zaki-zzz.github.io/Veritas-Context-Lab/results/)
+### [BylineScope](https://github.com/zaki-zzz/BylineScope) · Can every pair of rows agree while the table fails?
 
-### Inspect files and code
+[Try three synthetic rows](https://github.com/zaki-zzz/BylineScope/blob/238dfcffad707f41ec839b27fc9aa460647248ea/SHARED.md). Each pair of rows can share a gold count between 4,999 and 5,001. No single count works for all three. Expand the range and the first joint solution appears at 5,779.
 
-- [MtimeScope](https://github.com/zaki-zzz/MtimeScope) · [Compare four sample files](https://zaki-zzz.github.io/MtimeScope/?en) to spot the gap between a photo’s capture time and its file modification time.
-- [CommitStrata](https://github.com/zaki-zzz/CommitStrata) · [Explore 607 ItsDangerous commits](https://zaki-zzz.github.io/CommitStrata/?en) to estimate code age and find files that get rewritten often.
-- [BylineScope](https://github.com/zaki-zzz/BylineScope) · [Set up the local evidence map](https://github.com/zaki-zzz/BylineScope/blob/main/README.md) to trace a table discrepancy back to the source row or check an author footnote. [Downloads](https://github.com/zaki-zzz/BylineScope/releases)
+The same check covers [34 published CoNLL-2003 rows](https://github.com/zaki-zzz/BylineScope/blob/238dfcffad707f41ec839b27fc9aa460647248ea/COUNTS.md). All 34 fit the published counts. [Download the offline experiment](https://github.com/zaki-zzz/BylineScope/releases/tag/shared-counts-v1)
 
-### Replay two studies
+### [LanMend](https://github.com/zaki-zzz/LanMend) · How much can a damaged partial copy save?
 
-- [TableGuard](https://github.com/zaki-zzz/TableGuard) · [Which seven of 27 documents would you review?](https://zaki-zzz.github.io/TableGuard/?en) Move the table boundaries and compare how much extraction loss three queues capture.
-- [DemandForecast](https://github.com/zaki-zzz/DemandForecast) · [What does a seven-day reporting delay cost?](https://zaki-zzz.github.io/DemandForecast/?en) Compare late forecast inputs with late training labels in a bike rental study.
+[Set a download limit](https://zaki-zzz.github.io/LanMend/move/?en&case=both). Two folders overlap. Count each block once and a 256 MiB transfer needs **32 MiB** more.
 
----
+In a [separate recovery test](https://github.com/zaki-zzz/LanMend/blob/d5e5c703f20e3f39b237d19aaab9ad42d5ea4cad/checks/HANDOFF.md), Windows, Linux and macOS each reused 33,253,132 bytes from a damaged copy with no task database. Each transfer used local loopback. On the same input, rsync needed 282,548 fewer literal bytes.
 
-I also proposed preserving original file modification times in web uploads in [LocalSend #3991](https://github.com/localsend/localsend/pull/3991).
+**Run any of the three** · From the project's source checkout, run `python reproduce.py` with Python 3.10+ to check the archived comparison.
+
+### Upstream work
+
+- **PyMuPDF** · I [suggested and tested](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8060948735) a rotation around a negative fractional pivot with AI assistance. The PR author [added the regression case](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8157330819) in [c20a7ed](https://github.com/pymupdf/PyMuPDF/commit/c20a7ed8d05f800b24158efb63ce0a30e38451a4).
+- **LocalSend** · [PR #3991](https://github.com/localsend/localsend/pull/3991) proposes preserving file modification times on browser uploads.
+
+### More experiments
+
+- [RepoMuseum](https://github.com/zaki-zzz/RepoMuseum) · [Follow four commits in Requests #6986](https://zaki-zzz.github.io/RepoMuseum/?en#exhibit=requests-pr-6986) to find 43 paths absent from the final diff.
+- [MtimeScope](https://github.com/zaki-zzz/MtimeScope) · [Compare capture and modification times](https://zaki-zzz.github.io/MtimeScope/?en) on four sample files.
+- [CommitStrata](https://github.com/zaki-zzz/CommitStrata) · [Explore 607 ItsDangerous commits](https://zaki-zzz.github.io/CommitStrata/?en) to find frequently rewritten files.
+- [TableGuard](https://github.com/zaki-zzz/TableGuard) · [Choose seven of 27 documents](https://zaki-zzz.github.io/TableGuard/?en) to review for table extraction errors.
+- [DemandForecast](https://github.com/zaki-zzz/DemandForecast) · [Measure a seven-day reporting delay](https://zaki-zzz.github.io/DemandForecast/?en) in a bike rental forecast.

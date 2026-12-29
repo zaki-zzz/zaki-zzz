@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="342" viewBox="0 0 360 342" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">Three experiments you can replay</title>
+<desc id="desc">Nine rounds missed 104 of 503 possible reversals. Each gold count fits only two rows. The receiver reused 33,253,132 bytes.</desc>
+<rect width="360" height="342" rx="12" fill="#0f1716"/>
+<g font-family="Segoe UI, Helvetica, Arial, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums;letter-spacing:0;text-autospace:normal;text-spacing-trim:space-first">
+<path d="M16 95H344" stroke="#52635e"/>
+<path d="M16 245H344" stroke="#52635e"/>
+<text x="16" y="31" font-size="19" fill="#f6f7f4" font-weight="650" text-anchor="start">Veritas</text>
+<text x="344" y="31" font-size="23" fill="#d6eb83" font-weight="650" text-anchor="end">104 / 503</text>
+<text x="16" y="58" font-size="16" fill="#f6f7f4" font-weight="400" text-anchor="start">Reversals missed in nine rounds</text>
+<text x="344" y="58" font-size="16" fill="#f6f7f4" font-weight="600" text-anchor="end">20.7%</text>
+<rect x="16" y="72" height="7" width="67.4" fill="#d6eb83"/>
+<rect x="85.4" y="72" height="7" width="258.6" fill="#9db0a5"/>
+<text x="16" y="122" font-size="19" fill="#f6f7f4" font-weight="650" text-anchor="start">BylineScope</text>
+<text x="344" y="122" font-size="16" fill="#9db0a5" font-weight="400" text-anchor="end">Rows that fit</text>
+<text x="16" y="157" font-size="17" fill="#f6f7f4" font-weight="400" text-anchor="start">4,999</text>
+<rect x="84" y="138" width="80" height="26" rx="6" fill="#d6eb83"/>
+<text x="124" y="157" font-size="16" fill="#142f2d" font-weight="600" text-anchor="middle">Row 1</text>
+<rect x="172" y="138" width="80" height="26" rx="6" fill="#d6eb83"/>
+<text x="212" y="157" font-size="16" fill="#142f2d" font-weight="600" text-anchor="middle">Row 2</text>
+<text x="300" y="157" font-size="16" fill="#9db0a5" font-weight="600" text-anchor="middle">—</text>
+<text x="16" y="190" font-size="17" fill="#f6f7f4" font-weight="400" text-anchor="start">5,000</text>
+<rect x="84" y="171" width="80" height="26" rx="6" fill="#d6eb83"/>
+<text x="124" y="190" font-size="16" fill="#142f2d" font-weight="600" text-anchor="middle">Row 1</text>
+<text x="212" y="190" font-size="16" fill="#9db0a5" font-weight="600" text-anchor="middle">—</text>
+<rect x="260" y="171" width="80" height="26" rx="6" fill="#d6eb83"/>
+<text x="300" y="190" font-size="16" fill="#142f2d" font-weight="600" text-anchor="middle">Row 3</text>
+<text x="16" y="223" font-size="17" fill="#f6f7f4" font-weight="400" text-anchor="start">5,001</text>
+<text x="124" y="223" font-size="16" fill="#9db0a5" font-weight="600" text-anchor="middle">—</text>
+<rect x="172" y="204" width="80" height="26" rx="6" fill="#d6eb83"/>
+<text x="212" y="223" font-size="16" fill="#142f2d" font-weight="600" text-anchor="middle">Row 2</text>
+<rect x="260" y="204" width="80" height="26" rx="6" fill="#d6eb83"/>
+<text x="300" y="223" font-size="16" fill="#142f2d" font-weight="600" text-anchor="middle">Row 3</text>
+<text x="16" y="277" font-size="19" fill="#f6f7f4" font-weight="650" text-anchor="start">LanMend</text>
+<text x="344" y="277" font-size="23" fill="#d6eb83" font-weight="650" text-anchor="end">33,253,132</text>
+<text x="16" y="304" font-size="16" fill="#f6f7f4" font-weight="400" text-anchor="start">Bytes reused from a damaged copy</text>
+<text x="344" y="304" font-size="16" fill="#f6f7f4" font-weight="600" text-anchor="end">24.8%</text>
+<rect x="16" y="318" height="7" width="80.73" fill="#d6eb83"/>
+<rect x="98.73" y="318" height="7" width="245.27" fill="#9db0a5"/>
+</g>
+</svg>

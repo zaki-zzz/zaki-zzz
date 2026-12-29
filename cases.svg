@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">Three experiments you can replay</title>
+<desc id="desc">Nine rounds missed 104 of 503 possible reversals. Each gold count fits only two rows. The receiver reused 33,253,132 bytes.</desc>
+<rect width="960" height="236" rx="12" fill="#0f1716"/>
+<path d="M320 20V216M640 20V216" stroke="#52635e"/>
+<g font-family="Segoe UI, Helvetica, Arial, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums;letter-spacing:0;text-autospace:normal;text-spacing-trim:space-first">
+<text x="24" y="40" fill="#f6f7f4" font-size="24" font-weight="650" text-anchor="start">Veritas</text>
+<text x="344" y="40" fill="#f6f7f4" font-size="24" font-weight="650" text-anchor="start">BylineScope</text>
+<text x="664" y="40" fill="#f6f7f4" font-size="24" font-weight="650" text-anchor="start">LanMend</text>
+<text x="24" y="74" fill="#cdd7d0" font-size="19" font-weight="400" text-anchor="start">Possible reversals</text>
+<text x="24" y="122" fill="#d6eb83" font-size="39" font-weight="650" text-anchor="start">104 / 503</text>
+<text x="24" y="153" fill="#f6f7f4" font-size="19" font-weight="400" text-anchor="start">missed in nine rounds</text>
+<text x="664" y="74" fill="#cdd7d0" font-size="19" font-weight="400" text-anchor="start">Damaged partial copy</text>
+<text x="664" y="122" fill="#d6eb83" font-size="39" font-weight="650" text-anchor="start">33,253,132</text>
+<text x="664" y="153" fill="#f6f7f4" font-size="19" font-weight="400" text-anchor="start">bytes reused</text>
+<rect x="24" y="175" width="55.825" height="11" fill="#d6eb83"/>
+<rect x="81.825" y="175" width="214.175" height="11" fill="#9db0a5"/>
+<text x="24" y="213" fill="#f6f7f4" font-size="16" font-weight="600" text-anchor="start">Missed 20.7%</text>
+<text x="296" y="213" fill="#cdd7d0" font-size="16" font-weight="400" text-anchor="end">Detected 79.3%</text>
+<rect x="664" y="175" width="66.861" height="11" fill="#d6eb83"/>
+<rect x="732.861" y="175" width="203.139" height="11" fill="#9db0a5"/>
+<text x="664" y="213" fill="#f6f7f4" font-size="16" font-weight="600" text-anchor="start">Reused 24.8%</text>
+<text x="936" y="213" fill="#cdd7d0" font-size="16" font-weight="400" text-anchor="end">Fetched 75.2%</text>
+<text x="344" y="74" fill="#cdd7d0" font-size="19" font-weight="400" text-anchor="start">Which rows fit each total?</text>
+<text x="344" y="106" fill="#9db0a5" font-size="17" font-weight="400" text-anchor="start">Total</text>
+<text x="460" y="106" fill="#f6f7f4" font-size="16" font-weight="500" text-anchor="middle">Row 1</text>
+<text x="525" y="106" fill="#f6f7f4" font-size="16" font-weight="500" text-anchor="middle">Row 2</text>
+<text x="590" y="106" fill="#f6f7f4" font-size="16" font-weight="500" text-anchor="middle">Row 3</text>
+<text x="344" y="135" fill="#f6f7f4" font-size="20" font-weight="550" text-anchor="start">4,999</text>
+<rect x="437" y="116" width="46" height="26" rx="6" fill="#d6eb83"/>
+<path d="M452 128l6 6 10-11" fill="none" stroke="#142f2d" stroke-width="3"/>
+<rect x="502" y="116" width="46" height="26" rx="6" fill="#d6eb83"/>
+<path d="M517 128l6 6 10-11" fill="none" stroke="#142f2d" stroke-width="3"/>
+<path d="M582 129h16" stroke="#9db0a5" stroke-width="3"/>
+<text x="344" y="172" fill="#f6f7f4" font-size="20" font-weight="550" text-anchor="start">5,000</text>
+<rect x="437" y="153" width="46" height="26" rx="6" fill="#d6eb83"/>
+<path d="M452 165l6 6 10-11" fill="none" stroke="#142f2d" stroke-width="3"/>
+<path d="M517 166h16" stroke="#9db0a5" stroke-width="3"/>
+<rect x="567" y="153" width="46" height="26" rx="6" fill="#d6eb83"/>
+<path d="M582 165l6 6 10-11" fill="none" stroke="#142f2d" stroke-width="3"/>
+<text x="344" y="209" fill="#f6f7f4" font-size="20" font-weight="550" text-anchor="start">5,001</text>
+<path d="M452 203h16" stroke="#9db0a5" stroke-width="3"/>
+<rect x="502" y="190" width="46" height="26" rx="6" fill="#d6eb83"/>
+<path d="M517 202l6 6 10-11" fill="none" stroke="#142f2d" stroke-width="3"/>
+<rect x="567" y="190" width="46" height="26" rx="6" fill="#d6eb83"/>
+<path d="M582 202l6 6 10-11" fill="none" stroke="#142f2d" stroke-width="3"/>
+</g>
+</svg>

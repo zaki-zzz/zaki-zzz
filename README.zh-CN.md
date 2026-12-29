@@ -1,31 +1,41 @@
 # zaki-zzz
 
-我写的工具帮你在本地核查文件、代码和实验结果。下面三个例子都自带数据，打开就能试。 [English](README.md)
+我开发本地工具，检查模型评测结果、核对论文数字，也帮你续传中断的文件。[English](https://github.com/zaki-zzz/zaki-zzz/blob/main/README.md)
 
-![三个样例。首尾差异没显示 43 条路径，跨盘续传还缺 32 MiB，第 62 题中 B 在 945 种配对里有 135 次失去领先。](field-notes.svg)
+<picture>
+  <source media="(max-width: 640px)" srcset="compact-zh.svg">
+  <img src="cases-zh.svg" alt="Veritas 固定九轮漏检 104 道题。BylineScope 的三行数据两两相容，却无法在指定范围内共用一个总数。LanMend 复用 33,253,132 字节。">
+</picture>
 
-### 从一个问题开始
+### [Veritas](https://github.com/zaki-zzz/Veritas-Context-Lab) · 只换配对，首选会变吗？
 
-**[只看首尾差异，会错过哪些文件？](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=requests-pr-6986)**<br>
-[RepoMuseum](https://github.com/zaki-zzz/RepoMuseum) 逐次回放 Requests #6986 的四次提交。108 条路径里有 43 条没出现在首尾差异中。沿紫色弧线可以找到内容相同、路径不同的文件。
+[回放第 62 题](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=zh&item=62)。固定九轮覆盖了全部选项对，B 每轮都领先。第 235 种配对里，C 反超了 B。区别在于哪些选项对同时出现。
 
-**[256 MiB 的文件，补传 31 MiB 够吗？](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)**<br>
-[LanMend](https://github.com/zaki-zzz/LanMend) 把两个目录里的文件块去重后，能复用 224 MiB。把上限调到 **32 MiB**，观察结果怎么变。网页只试算用量。
+在 [1,000 道留出题](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/ec53244b614ad089b85598a4fd1ae2da2bc32587/PRIMARY.md)中，Qwen INT8 有 503 道题能让初始首选落败，固定九轮漏掉其中 104 道。FP32 对照在这批题上没有出现翻转。[算法怎样找到反例](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/ec53244b614ad089b85598a4fd1ae2da2bc32587/MATCHING.md)
 
-**[同一道题，换个配对会改变答案吗？](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=zh&item=62)**<br>
-[Veritas Context Lab](https://github.com/zaki-zzz/Veritas-Context-Lab) 回放 Qwen INT8 校准集第 62 题。B 在固定的九轮里都领先，却在全部 945 种配对中输掉 135 次。这个计数只描述这一题。[全部实验](https://zaki-zzz.github.io/Veritas-Context-Lab/results/)
+### [BylineScope](https://github.com/zaki-zzz/BylineScope) · 任意两行都对得上，整张表也一定能对上吗？
 
-### 查文件和代码
+[试算三行合成数据](https://github.com/zaki-zzz/BylineScope/blob/238dfcffad707f41ec839b27fc9aa460647248ea/SHARED.md)。把标注实体总数限定在 4,999 到 5,001 之间，任意两行都能共用一个总数，三行一起却无解。继续放宽上限，直到 5,779 才第一次有解。
 
-- [MtimeScope](https://github.com/zaki-zzz/MtimeScope) · [比对四份样例文件](https://zaki-zzz.github.io/MtimeScope/?zh)，找出照片拍摄时间和文件修改时间的差距。
-- [CommitStrata](https://github.com/zaki-zzz/CommitStrata) · [查看 ItsDangerous 的 607 次提交](https://zaki-zzz.github.io/CommitStrata/?zh)，估算代码年龄，定位反复改写的文件。
-- [BylineScope](https://github.com/zaki-zzz/BylineScope) · [查看本地证据图的使用步骤](https://github.com/zaki-zzz/BylineScope/blob/main/README.zh-CN.md)，从表格差异追溯到原始行，也可以核对署名脚注。[下载](https://github.com/zaki-zzz/BylineScope/releases)
+用同一方法核对 [CoNLL-2003 原文的 34 行结果](https://github.com/zaki-zzz/BylineScope/blob/238dfcffad707f41ec839b27fc9aa460647248ea/COUNTS.md)，每行都与论文列出的总数相容。[下载离线实验包](https://github.com/zaki-zzz/BylineScope/releases/tag/shared-counts-v1)
 
-### 复算两项研究
+### [LanMend](https://github.com/zaki-zzz/LanMend) · 手里只剩一份受损副本，还能少传多少？
 
-- [TableGuard](https://github.com/zaki-zzz/TableGuard) · [27 份文档只能查 7 份，先查哪些？](https://zaki-zzz.github.io/TableGuard/?zh) 调整表格边界，比较三种选择能覆盖多少抽取损失。
-- [DemandForecast](https://github.com/zaki-zzz/DemandForecast) · [数据晚到七天，预测会偏多少？](https://zaki-zzz.github.io/DemandForecast/?zh) 对比预测输入延迟和训练标签延迟对租车量预测的影响。
+[试着调整补传上限](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)。两个目录里的文件块有重叠，去重后，一个 256 MiB 的文件还需补传 **32 MiB**。
 
----
+在[另一组恢复试验](https://github.com/zaki-zzz/LanMend/blob/d5e5c703f20e3f39b237d19aaab9ad42d5ea4cad/checks/HANDOFF.md)中，丢失任务数据库后，Windows、Linux 和 macOS 各从同一份受损副本复用了 33,253,132 字节。三端各自使用本机回环。同一输入下，rsync 少传了 282,548 字节的文件内容。
 
-我还给 [LocalSend 提交了一个 PR](https://github.com/localsend/localsend/pull/3991)，让网页上传的文件保留原始修改时间。
+**本地复算** · 在任一项目的源码根目录用 Python 3.10 或更高版本运行 `python reproduce.py`，即可核对存档实验。
+
+### 上游协作
+
+- **PyMuPDF** · 我在 AI 辅助下[提出并验证了负小数支点旋转测试](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8060948735)。原 PR 作者[确认采纳](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8157330819)，并在 [c20a7ed](https://github.com/pymupdf/PyMuPDF/commit/c20a7ed8d05f800b24158efb63ce0a30e38451a4) 中加入用例。
+- **LocalSend** · 我提交了 [PR #3991](https://github.com/localsend/localsend/pull/3991)，提议让浏览器上传的文件保留原始修改时间。
+
+### 其他实验
+
+- [RepoMuseum](https://github.com/zaki-zzz/RepoMuseum) · [回放 Requests #6986 的四次提交](https://zaki-zzz.github.io/RepoMuseum/?zh#exhibit=requests-pr-6986)，找出首尾差异中消失的 43 条路径。
+- [MtimeScope](https://github.com/zaki-zzz/MtimeScope) · [比对四份样例文件](https://zaki-zzz.github.io/MtimeScope/?zh)的拍摄时间和修改时间。
+- [CommitStrata](https://github.com/zaki-zzz/CommitStrata) · [查看 ItsDangerous 的 607 次提交](https://zaki-zzz.github.io/CommitStrata/?zh)，定位反复改写的文件。
+- [TableGuard](https://github.com/zaki-zzz/TableGuard) · [27 份文档只能查 7 份，先查哪些？](https://zaki-zzz.github.io/TableGuard/?zh)
+- [DemandForecast](https://github.com/zaki-zzz/DemandForecast) · [数据晚到七天，租车量预测会偏多少？](https://zaki-zzz.github.io/DemandForecast/?zh)
