@@ -13,11 +13,15 @@
 
 在 [1,000 道留出题](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/ec53244b614ad089b85598a4fd1ae2da2bc32587/PRIMARY.md)中，Qwen INT8 有 503 道题能让初始首选落败，固定九轮漏掉其中 104 道。FP32 对照在这批题上没有出现翻转。[算法怎样找到反例](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/ec53244b614ad089b85598a4fd1ae2da2bc32587/MATCHING.md)
 
+[试着拆开一对选项](https://zaki-zzz.github.io/Veritas-Context-Lab/split.html#zh)。在第 416 题的原始记录中，945 种配对和全单条计算都选 J。把示例中的 DE 拆开，D 反超。[重新实测时，全单条的结果也变了](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/8465714cdf1e33adc6c9f735ab7c70de756cdabd/SPLITS.md)。
+
 ### [BylineScope](https://github.com/zaki-zzz/BylineScope) · 任意两行都对得上，整张表也一定能对上吗？
 
 [试算三行合成数据](https://github.com/zaki-zzz/BylineScope/blob/238dfcffad707f41ec839b27fc9aa460647248ea/SHARED.md)。把标注实体总数限定在 4,999 到 5,001 之间，任意两行都能共用一个总数，三行一起却无解。继续放宽上限，直到 5,779 才第一次有解。
 
 用同一方法核对 [CoNLL-2003 原文的 34 行结果](https://github.com/zaki-zzz/BylineScope/blob/238dfcffad707f41ec839b27fc9aa460647248ea/COUNTS.md)，每行都与论文列出的总数相容。[下载离线实验包](https://github.com/zaki-zzz/BylineScope/releases/tag/shared-counts-v1)
+
+[试着换 5 句标注](https://zaki-zzz.github.io/BylineScope/#lang=zh&mode=exact&k=5)。在 CoNLL-2002 荷语表中，换 5 句就可能让一对排名反转。同时反转 5 对至少需要换 35 句。[原预测缺失时怎样证明这些边界](https://github.com/zaki-zzz/BylineScope/blob/4502d3495da63a7a4d458395aa291d4b8ba41acc/SENTENCES.md#中文)。
 
 ### [LanMend](https://github.com/zaki-zzz/LanMend) · 手里只剩一份受损副本，还能少传多少？
 

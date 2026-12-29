@@ -13,11 +13,15 @@ I build local tools to test how batching affects model decisions, check the numb
 
 On [1,000 held-out questions](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/ec53244b614ad089b85598a4fd1ae2da2bc32587/PRIMARY.md), Qwen INT8's initial choice could lose on 503. Nine rounds missed 104 of those cases. The FP32 control had no reversals on this set. [How the algorithm finds a counterexample](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/ec53244b614ad089b85598a4fd1ae2da2bc32587/MATCHING.md)
 
+[Try a mixed batch](https://zaki-zzz.github.io/Veritas-Context-Lab/split.html#en). In the archived scores for item 416, J wins in all 945 pairings and when every option runs alone. Split just DE in the displayed layout and D wins. [Fresh runs changed the all-single result too](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/8465714cdf1e33adc6c9f735ab7c70de756cdabd/SPLITS.md).
+
 ### [BylineScope](https://github.com/zaki-zzz/BylineScope) · Can every pair of rows agree while the table fails?
 
 [Try three synthetic rows](https://github.com/zaki-zzz/BylineScope/blob/238dfcffad707f41ec839b27fc9aa460647248ea/SHARED.md). Each pair of rows can share a gold count between 4,999 and 5,001. No single count works for all three. Expand the range and the first joint solution appears at 5,779.
 
 The same check covers [34 published CoNLL-2003 rows](https://github.com/zaki-zzz/BylineScope/blob/238dfcffad707f41ec839b27fc9aa460647248ea/COUNTS.md). All 34 fit the published counts. [Download the offline experiment](https://github.com/zaki-zzz/BylineScope/releases/tag/shared-counts-v1)
+
+[Change five sentences](https://zaki-zzz.github.io/BylineScope/#lang=en&mode=exact&k=5). On the Dutch CoNLL-2002 table, five sentence-level label changes can reverse one pair. Five simultaneous reversals take at least 35 changed sentences. These are [attainable rankings under fixed, unknown predictions](https://github.com/zaki-zzz/BylineScope/blob/4502d3495da63a7a4d458395aa291d4b8ba41acc/SENTENCES.md).
 
 ### [LanMend](https://github.com/zaki-zzz/LanMend) · How much can a damaged partial copy save?
 
