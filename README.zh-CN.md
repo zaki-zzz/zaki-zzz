@@ -23,11 +23,13 @@
 
 [试着换 5 句标注](https://zaki-zzz.github.io/BylineScope/#lang=zh&mode=exact&k=5)。在 CoNLL-2002 荷语表中，换 5 句就可能让一对排名反转。同时反转 5 对至少需要换 35 句。[原预测缺失时怎样证明这些边界](https://github.com/zaki-zzz/BylineScope/blob/4502d3495da63a7a4d458395aa291d4b8ba41acc/SENTENCES.md#中文)。
 
-### [LanMend](https://github.com/zaki-zzz/LanMend) · 手里只剩一份受损副本，还能少传多少？
+### [LanMend](https://github.com/zaki-zzz/LanMend) · 受损副本能省下多少补传量？
 
 [试着调整补传上限](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)。两个目录里的文件块有重叠，去重后，一个 256 MiB 的文件还需补传 **32 MiB**。
 
 在[另一组恢复试验](https://github.com/zaki-zzz/LanMend/blob/d5e5c703f20e3f39b237d19aaab9ad42d5ea4cad/checks/HANDOFF.md)中，丢失任务数据库后，Windows、Linux 和 macOS 各从同一份受损副本复用了 33,253,132 字节。三端各自使用本机回环。同一输入下，rsync 少传了 282,548 字节的文件内容。
+
+[把两份坏副本拼起来](https://github.com/zaki-zzz/LanMend/blob/eaa19669c796288e4b64eaa814f3523f70e5a033/checks/JOIN.md#中文)。4 MiB 样本上，坏页互补时正文补传量从 16,384 字节降到零，仍需获取清单。Linux 上 zsync 三组都与新版持平。两份副本坏在同四页时，1 KiB 块的 rsync 少传了 75% 的正文。
 
 **本地复算** · 在任一项目的源码根目录用 Python 3.10 或更高版本运行 `python reproduce.py`，即可核对存档实验。
 
