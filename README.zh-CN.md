@@ -2,6 +2,12 @@
 
 我开发本地工具，检查模型评测结果、核对论文数字，也帮你续传中断的文件。[English](https://github.com/zaki-zzz/zaki-zzz/blob/main/README.md)
 
+**三项交互实验**
+
+- [Veritas · 第 79 题](https://zaki-zzz.github.io/Veritas-Context-Lab/budget.html#zh/79/qwen/3)　把允许拆开的配对从三对调到四对，哪种排法会让 B 失去领先？
+- [BylineScope · 924 组局部排名](https://zaki-zzz.github.io/BylineScope/panels.html#zh)　每个小组都能找到符合条件的改法，为什么整张表仍然无法同时成立？
+- [LanMend · 八页恢复](https://zaki-zzz.github.io/LanMend/page-gap.html#zh/single/1/ab)　查看两份副本如何交替补齐缺页，再到搜索边界多加一个字节，看看哪种工具还能找到数据。
+
 <picture>
   <source media="(max-width: 640px)" srcset="compact-zh.svg">
   <img src="cases-zh.svg" alt="Veritas 固定九轮漏检 104 道题。BylineScope 的三行数据两两相容，却无法在指定范围内共用一个总数。LanMend 复用 33,253,132 字节。">

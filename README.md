@@ -2,6 +2,12 @@
 
 I build local tools to test how batching affects model decisions, check the numbers in papers and resume interrupted file transfers. [简体中文](https://github.com/zaki-zzz/zaki-zzz/blob/main/README.zh-CN.md)
 
+**Three interactive experiments**
+
+- [Veritas · Question 79](https://zaki-zzz.github.io/Veritas-Context-Lab/budget.html#en/79/qwen/3) · Raise the limit from three split pairs to four. Which schedule costs B the lead?
+- [BylineScope · 924 rankings](https://zaki-zzz.github.io/BylineScope/panels.html#en) · Each six-file group can reach its target order. Can one revision satisfy them all?
+- [LanMend · Eight pages](https://zaki-zzz.github.io/LanMend/page-gap.html#en/single/1/ab) · Trace each page to its source. Add one byte at the search limit and see which tool still finds the data.
+
 <picture>
   <source media="(max-width: 640px)" srcset="compact.svg">
   <img src="cases.svg" alt="Veritas found 104 reversals missed by nine rounds. BylineScope has three rows that agree in pairs but share no total in the tested range. LanMend reused 33,253,132 bytes.">
