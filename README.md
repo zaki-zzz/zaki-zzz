@@ -23,6 +23,8 @@ The same check covers [34 published CoNLL-2003 rows](https://github.com/zaki-zzz
 
 [Change five sentences](https://zaki-zzz.github.io/BylineScope/#lang=en&mode=exact&k=5). On the Dutch CoNLL-2002 table, five sentence-level label changes can reverse one pair. Five simultaneous reversals take at least 35 changed sentences. These are [attainable rankings under fixed, unknown predictions](https://github.com/zaki-zzz/BylineScope/blob/4502d3495da63a7a4d458395aa291d4b8ba41acc/SENTENCES.md).
 
+[Try the offline ranking viewer](https://github.com/zaki-zzz/BylineScope/releases/tag/rank-changes-v1). With 12 published English NER prediction files held fixed, [3,388 of 17,205 two-sentence label revisions](https://github.com/zaki-zzz/BylineScope/blob/c6ab7b3370d5ca0a8d06ffa7e7a6ad6c6827f4bc/RANK-CHANGES.md) change the order. One choice reverses three pairs at once.
+
 ### [LanMend](https://github.com/zaki-zzz/LanMend) · What can you recover from damaged copies?
 
 [Set a download limit](https://zaki-zzz.github.io/LanMend/move/?en&case=both). Two folders overlap. Count each block once and a 256 MiB transfer needs **32 MiB** more.
@@ -30,6 +32,8 @@ The same check covers [34 published CoNLL-2003 rows](https://github.com/zaki-zzz
 In a [separate recovery test](https://github.com/zaki-zzz/LanMend/blob/d5e5c703f20e3f39b237d19aaab9ad42d5ea4cad/checks/HANDOFF.md), Windows, Linux and macOS each reused 33,253,132 bytes from a damaged copy with no task database. Each transfer used local loopback. On the same input, rsync needed 282,548 fewer literal bytes.
 
 [Combine two damaged copies](https://github.com/zaki-zzz/LanMend/blob/eaa19669c796288e4b64eaa814f3523f70e5a033/checks/JOIN.md#same-input-two-other-tools). On a 4 MiB test file with complementary damage, the receiver cut file payload from 16,384 bytes to zero. It still fetched maps. On Linux, zsync matched all three results. When both copies had the same four bad pages, rsync with 1 KiB blocks sent 75% fewer file bytes.
+
+[What if one copy has an extra header?](https://github.com/zaki-zzz/LanMend/blob/c1773f2a0a8168c5ef9a0750ec9716f9589b5cf4/checks/ANCHORS.md) The receiver now finds a reference in each copy separately. In a Windows loopback test on two additional files, 12 of 48 conditions dropped from 16,384 file bytes to zero. The other 36 already needed zero. [Diagram and offline replay](https://github.com/zaki-zzz/LanMend/releases/tag/anchor-study-1)
 
 **Run any of the three** · From the project's source checkout, run `python reproduce.py` with Python 3.10+ to check the archived comparison.
 
