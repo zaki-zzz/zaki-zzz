@@ -45,6 +45,7 @@
 
 ### 上游协作
 
+- **INSPIRE RefExtract** · 我在 AI 辅助下提交了两项修复提案。[#165](https://github.com/inspirehep/refextract/pull/165) 保留旧式 DOI 的完整后缀。[#166](https://github.com/inspirehep/refextract/pull/166) 让参考文献提取过程保留 PDF 原件。
 - **PyMuPDF** · 我在 AI 辅助下[提出并验证了负小数支点旋转测试](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8060948735)。原 PR 作者[确认采纳](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8157330819)，并在 [c20a7ed](https://github.com/pymupdf/PyMuPDF/commit/c20a7ed8d05f800b24158efb63ce0a30e38451a4) 中加入用例。
 - **LocalSend** · 我提交了 [PR #3991](https://github.com/localsend/localsend/pull/3991)，提议让浏览器上传的文件保留原始修改时间。
 

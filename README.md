@@ -45,6 +45,7 @@ In a [separate recovery test](https://github.com/zaki-zzz/LanMend/blob/d5e5c703f
 
 ### Upstream work
 
+- **INSPIRE RefExtract** · I proposed two fixes with AI assistance. [#165](https://github.com/inspirehep/refextract/pull/165) keeps legacy DOI suffixes intact. [#166](https://github.com/inspirehep/refextract/pull/166) extracts references without rewriting the input PDF.
 - **PyMuPDF** · I [suggested and tested](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8060948735) a rotation around a negative fractional pivot with AI assistance. The PR author [added the regression case](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8157330819) in [c20a7ed](https://github.com/pymupdf/PyMuPDF/commit/c20a7ed8d05f800b24158efb63ce0a30e38451a4).
 - **LocalSend** · [PR #3991](https://github.com/localsend/localsend/pull/3991) proposes preserving file modification times on browser uploads.
 
