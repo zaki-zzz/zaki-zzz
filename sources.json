@@ -1,0 +1,34 @@
+{
+  "BylineScope.html": {
+    "source": "https://raw.githubusercontent.com/zaki-zzz/BylineScope/f204a2cb1332bfdc933840f1fd5ec12c662c1fa7/docs/drop.html",
+    "sha256": "c57712a582e6abf8b54dcbabdcd3a9fcd1177fac74d07d0be3a25a76a59507ea"
+  },
+  "LanMend.html": {
+    "source": "https://raw.githubusercontent.com/zaki-zzz/LanMend/d90e4c2f4cd16db295dc81a0c6adb2f546585fd4/release-pages.html",
+    "sha256": "f626aa509990fcee4dd411134aed7e49e79f0527dc9c7117e2f1b218da936346"
+  },
+  "Veritas.html": {
+    "source": "https://raw.githubusercontent.com/zaki-zzz/Veritas-Context-Lab/6ce7019b6679b7a277cdd16e2f19fa6b55dc86b1/threshold.html",
+    "sha256": "8a6c674140b53f3e8757667a5f7da6e9c178fb748756011908042523ba21b416"
+  },
+  "byline.json": {
+    "source": "https://raw.githubusercontent.com/zaki-zzz/BylineScope/f204a2cb1332bfdc933840f1fd5ec12c662c1fa7/evidence/drop.json",
+    "sha256": "8d184d5e8c1385599e7475d9fd317a4e2013c19c4b9dd8d0ae6bd990848fdb6c"
+  },
+  "linux.json": {
+    "source": "https://raw.githubusercontent.com/zaki-zzz/LanMend/d90e4c2f4cd16db295dc81a0c6adb2f546585fd4/checks/release-pages/linux.json",
+    "sha256": "b1727b77dc424db3b2a54ba39b9736891a9ffc6f84d8284465d83a0792181203"
+  },
+  "macos.json": {
+    "source": "https://raw.githubusercontent.com/zaki-zzz/LanMend/d90e4c2f4cd16db295dc81a0c6adb2f546585fd4/checks/release-pages/macos.json",
+    "sha256": "11aa5e337e8d4345c74ff14e2866916e3191f30ae2c0cf5934cfa429d56f2988"
+  },
+  "veritas.json": {
+    "source": "https://raw.githubusercontent.com/zaki-zzz/Veritas-Context-Lab/6ce7019b6679b7a277cdd16e2f19fa6b55dc86b1/evidence/paired-threshold.json",
+    "sha256": "9bc6b22b066f220cd76ec1a025391b37b5f963a0a686cc69f3e8efc697665a69"
+  },
+  "windows.json": {
+    "source": "https://raw.githubusercontent.com/zaki-zzz/LanMend/d90e4c2f4cd16db295dc81a0c6adb2f546585fd4/checks/release-pages/windows.json",
+    "sha256": "8e3c1bf7955387dcd30b1b167b52124dd0763e65dcb8442872e8e2063e9378a3"
+  }
+}

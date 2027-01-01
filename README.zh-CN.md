@@ -1,6 +1,33 @@
 # zaki-zzz
 
-我开发本地工具，检查模型评测结果、核对论文数字，也帮你续传中断的文件。[English](https://github.com/zaki-zzz/zaki-zzz/blob/main/README.md)
+我开发模型评测、论文数据核查和文件恢复工具。[English](https://github.com/zaki-zzz/zaki-zzz/blob/main/README.md)
+
+## 只看总数，会漏掉什么？
+
+**[Veritas](https://github.com/zaki-zzz/Veritas-Context-Lab) · 两个模型的分数都没变，检验结论会变吗？**
+
+[切换到生物学案例](https://zaki-zzz.github.io/Veritas-Context-Lab/threshold.html#zh)。1,000 题中，FP32 仍答对 159 题，INT8 仍答对 134 题。两者共同答对的题目多了一道，单侧精确检验的 p 值从 0.05073 变为 0.04993。[查看逐格变化](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/6ce7019b6679b7a277cdd16e2f19fa6b55dc86b1/PAIRED-THRESHOLD.md#中文)
+
+**[BylineScope](https://github.com/zaki-zzz/BylineScope) · 42.51% 可能对应多少道答对的题？**
+
+假设使用同一批题，每题等权且只计对错，论文的 21 行里有 20 行能找到相容的总数。余下一行的六项合计和汇总值[至少相差 6 题](https://github.com/zaki-zzz/BylineScope/blob/f204a2cb1332bfdc933840f1fd5ec12c662c1fa7/DROP.md#中文)。[试着把汇总值改成模拟值 42.54%](https://zaki-zzz.github.io/BylineScope/drop.html#zh)，看两组范围何时重叠。
+
+**[LanMend](https://github.com/zaki-zzz/LanMend) · 同样坏四页，换个位置要多传多少字节？**
+
+两份副本受损位置互补。对比[连续受损](https://zaki-zzz.github.io/LanMend/release-pages.html#zh/windows/0123/ab)和[交替受损](https://zaki-zzz.github.io/LanMend/release-pages.html#zh/windows/0246/ab)，zsync 以 4 KiB 分块时分别下载 0 和 28,672 字节的文件内容。在 [420 组 Ubuntu 本机回环测试](https://github.com/zaki-zzz/LanMend/blob/d90e4c2f4cd16db295dc81a0c6adb2f546585fd4/checks/RELEASE-PAGES.md#中文)中，LanMend 细粒度模式和 zsync 的 1 KiB 模式均为 0。元数据另计。
+
+[**下载 Three.zip**](https://github.com/zaki-zzz/zaki-zzz/releases/download/replay-1/Three.zip) · [数据与复算方法](https://github.com/zaki-zzz/zaki-zzz/blob/main/REPLAY.md#中文)
+
+用 Python 3.10 以上版本运行 `python -IB Three.zip --zh`，也可以解压后直接打开 `demo/` 内的网页。项目开发与测试使用了 AI 辅助。
+
+### 上游协作
+
+- **PyMuPDF** · 我在 AI 辅助下[提出并验证了负小数支点旋转测试](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8060948735)。原 PR 作者[确认采纳](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8157330819)，并在 [c20a7ed](https://github.com/pymupdf/PyMuPDF/commit/c20a7ed8d05f800b24158efb63ce0a30e38451a4) 中加入用例。
+- **INSPIRE RefExtract** · 我在 AI 辅助下提交了两项修复提案。[#165](https://github.com/inspirehep/refextract/pull/165) 保留旧式 DOI 的完整后缀。[#166](https://github.com/inspirehep/refextract/pull/166) 让参考文献提取过程保留 PDF 原件。
+- **LocalSend** · 我提交了 [PR #3991](https://github.com/localsend/localsend/pull/3991)，提议让浏览器上传的文件保留原始修改时间。
+
+<details>
+<summary>更多交互案例与早期实验</summary>
 
 **三项交互实验**
 
@@ -43,11 +70,7 @@
 
 **本地复算** · 在任一项目的源码根目录用 Python 3.10 或更高版本运行 `python reproduce.py`，即可核对存档实验。
 
-### 上游协作
-
-- **INSPIRE RefExtract** · 我在 AI 辅助下提交了两项修复提案。[#165](https://github.com/inspirehep/refextract/pull/165) 保留旧式 DOI 的完整后缀。[#166](https://github.com/inspirehep/refextract/pull/166) 让参考文献提取过程保留 PDF 原件。
-- **PyMuPDF** · 我在 AI 辅助下[提出并验证了负小数支点旋转测试](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8060948735)。原 PR 作者[确认采纳](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8157330819)，并在 [c20a7ed](https://github.com/pymupdf/PyMuPDF/commit/c20a7ed8d05f800b24158efb63ce0a30e38451a4) 中加入用例。
-- **LocalSend** · 我提交了 [PR #3991](https://github.com/localsend/localsend/pull/3991)，提议让浏览器上传的文件保留原始修改时间。
+</details>
 
 ### 其他实验
 
