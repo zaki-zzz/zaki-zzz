@@ -2,6 +2,8 @@
 
 I build tools for model evaluation, research reporting and file recovery. [简体中文](https://github.com/zaki-zzz/zaki-zzz/blob/main/README.zh-CN.md)
 
+**Try a case** · [The page says 2025. Where does the DOI point?](https://zaki-zzz.github.io/BylineScope/doi.html#en/2) · [Why 14 fewer fallbacks?](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/10037a776eab755865fab6144d64aa846b557c6d/PRIMARY.md) · [Trace the cost of one damaged byte](https://github.com/zaki-zzz/LanMend/blob/c6d40a1f0e2cee4347add53b8537593ef1a3e31f/checks/REPAIR.md)
+
 ## What do the totals miss?
 
 **[Veritas](https://github.com/zaki-zzz/Veritas-Context-Lab) · Can the test change if both scores stay fixed?**

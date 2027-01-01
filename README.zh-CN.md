@@ -2,6 +2,8 @@
 
 我开发模型评测、论文数据核查和文件恢复工具。[English](https://github.com/zaki-zzz/zaki-zzz/blob/main/README.md)
 
+**选一个例子** · [纸面印着 2025，DOI 链接指向哪里？](https://zaki-zzz.github.io/BylineScope/doi.html#zh/2) · [为什么少了 14 次回退？](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/10037a776eab755865fab6144d64aa846b557c6d/PRIMARY.md) · [坏一个字节需要重传多少？](https://github.com/zaki-zzz/LanMend/blob/c6d40a1f0e2cee4347add53b8537593ef1a3e31f/checks/REPAIR.md)
+
 ## 只看总数，会漏掉什么？
 
 **[Veritas](https://github.com/zaki-zzz/Veritas-Context-Lab) · 两个模型的分数都没变，检验结论会变吗？**
