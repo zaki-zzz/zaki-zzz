@@ -1,6 +1,33 @@
 # zaki-zzz
 
-I build local tools to test how batching affects model decisions, check the numbers in papers and resume interrupted file transfers. [简体中文](https://github.com/zaki-zzz/zaki-zzz/blob/main/README.zh-CN.md)
+I build tools for model evaluation, research reporting and file recovery. [简体中文](https://github.com/zaki-zzz/zaki-zzz/blob/main/README.zh-CN.md)
+
+## What do the totals miss?
+
+**[Veritas](https://github.com/zaki-zzz/Veritas-Context-Lab) · Can the test change if both scores stay fixed?**
+
+[Switch to biology](https://zaki-zzz.github.io/Veritas-Context-Lab/threshold.html#en). FP32 still gets 159 answers right and INT8 gets 134 out of 1,000. One more shared success moves the one-sided exact p-value from 0.05073 to 0.04993. [See how the answers overlap](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/6ce7019b6679b7a277cdd16e2f19fa6b55dc86b1/PAIRED-THRESHOLD.md).
+
+**[BylineScope](https://github.com/zaki-zzz/BylineScope) · How many answers fit 42.51%?**
+
+[Try 42.54%](https://zaki-zzz.github.io/BylineScope/drop.html#en) as a hypothetical edit. With the same equally weighted binary items, 20 of 21 published rows allow a common total. In one row the closest counts are [six answers apart](https://github.com/zaki-zzz/BylineScope/blob/f204a2cb1332bfdc933840f1fd5ec12c662c1fa7/DROP.md).
+
+**[LanMend](https://github.com/zaki-zzz/LanMend) · What does moving four damaged pages cost?**
+
+Compare [adjacent](https://zaki-zzz.github.io/LanMend/release-pages.html#en/windows/0123/ab) and [alternating](https://zaki-zzz.github.io/LanMend/release-pages.html#en/windows/0246/ab) damage. With two complementary copies, zsync at 4 KiB fetched 0 and 28,672 file bytes. LanMend fine mode and zsync at 1 KiB fetched zero in [all 420 Ubuntu loopback cases](https://github.com/zaki-zzz/LanMend/blob/d90e4c2f4cd16db295dc81a0c6adb2f546585fd4/checks/RELEASE-PAGES.md). Metadata costs extra.
+
+[**Download Three.zip**](https://github.com/zaki-zzz/zaki-zzz/releases/download/replay-1/Three.zip) · [Inputs and method](https://github.com/zaki-zzz/zaki-zzz/blob/main/REPLAY.md)
+
+Run `python -IB Three.zip` with Python 3.10+ or unzip it and open any page in `demo/` offline. I use AI assistance for development and testing.
+
+### Upstream work
+
+- **PyMuPDF** · I [suggested and tested](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8060948735) a rotation around a negative fractional pivot with AI assistance. The PR author [added the regression case](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8157330819) in [c20a7ed](https://github.com/pymupdf/PyMuPDF/commit/c20a7ed8d05f800b24158efb63ce0a30e38451a4).
+- **INSPIRE RefExtract** · I proposed two fixes with AI assistance. [#165](https://github.com/inspirehep/refextract/pull/165) keeps legacy DOI suffixes intact. [#166](https://github.com/inspirehep/refextract/pull/166) extracts references without rewriting the input PDF.
+- **LocalSend** · [PR #3991](https://github.com/localsend/localsend/pull/3991) proposes preserving file modification times on browser uploads.
+
+<details>
+<summary>Earlier interactive cases</summary>
 
 **Three interactive experiments**
 
@@ -43,11 +70,7 @@ In a [separate recovery test](https://github.com/zaki-zzz/LanMend/blob/d5e5c703f
 
 **Run any of the three** · From the project's source checkout, run `python reproduce.py` with Python 3.10+ to check the archived comparison.
 
-### Upstream work
-
-- **INSPIRE RefExtract** · I proposed two fixes with AI assistance. [#165](https://github.com/inspirehep/refextract/pull/165) keeps legacy DOI suffixes intact. [#166](https://github.com/inspirehep/refextract/pull/166) extracts references without rewriting the input PDF.
-- **PyMuPDF** · I [suggested and tested](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8060948735) a rotation around a negative fractional pivot with AI assistance. The PR author [added the regression case](https://github.com/pymupdf/PyMuPDF/pull/5375#issuecomment-8157330819) in [c20a7ed](https://github.com/pymupdf/PyMuPDF/commit/c20a7ed8d05f800b24158efb63ce0a30e38451a4).
-- **LocalSend** · [PR #3991](https://github.com/localsend/localsend/pull/3991) proposes preserving file modification times on browser uploads.
+</details>
 
 ### More experiments
 
