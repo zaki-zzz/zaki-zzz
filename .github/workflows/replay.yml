@@ -23,5 +23,6 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -IB test_review.py
+      - run: python -IB test_spacing.py
       - run: python -IB review.py
       - run: python -IB review.py --zh

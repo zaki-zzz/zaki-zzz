@@ -4,7 +4,9 @@
 
 With Python 3.10 or newer, run `python -IB Three.zip` from the download directory. Add `--json` for the full result. You can also extract the file and open the three pages in `demo/` without Python. On Windows, `py -3 -IB Three.zip` selects the installed Python 3 interpreter.
 
-The program verifies five public data files and the three HTML pages against SHA-256 values and recomputes the comparisons locally. It uses no network or installed packages. Each HTML file is the original project demo. Those pages show selected examples. The Python output includes the additional two-sided comparison below.
+**Explore in a browser.** Open an extracted HTML page to try a selected example offline.
+
+**Check all three experiments.** Use the Python command above to check the SHA-256 digests of five data files and three pages, recompute the results and see the two-sided comparison. It uses only the standard library and runs offline.
 
 ## Veritas · One question about two tests
 
@@ -18,6 +20,8 @@ At a nominal 5% threshold, **49** of those changes cross the one-sided exact McN
 | --- | --- | --- | --- | --- |
 | 150 → 123 | 159, 134 | (120, 95) → (119, 94) | 0.050726 → 0.049928 | 0.101452 → 0.099856 |
 | 284 → 277 | 159, 129 | (125, 95) → (124, 94) | 0.025157 → 0.024633 | 0.050315 → 0.049266 |
+
+**Why no overlap?** In every eligible change, FP32 alone gets more items right than INT8 alone (b > c). The two-sided p-value is therefore twice the one-sided p-value. With a strict p < 0.05 rule, crossing both cutoffs would take the one-sided value from below 0.025 to at least 0.05 or vice versa. Of the 39,676 changes, 35,510 leave it unchanged. The [largest absolute shift](test_spacing.py) is only **0.00270117** in these data, in economics layout 777 → 828, where (b, c) goes from (122, 99) to (119, 96).
 
 Under the conditional null, each disagreement equally favors either model, independently. For discordant counts b and c, use the inclusive upper tail at b out of b+c for FP32's advantage. For the two-sided version double the smaller inclusive tail, capped at one. Compare exact fractions before rounding. [PFI-M](https://www.fragilitymetrics.org/documentation.php) also considers fixed margins using a chi-square threshold. Here we count discrete changes realizable from the recorded pairings. The cases were selected after inspection and reuse the same items. They describe sensitivity to a cutoff. They cannot establish a performance difference.
 
@@ -35,9 +39,13 @@ Reconstruct the ranges from intact neighboring blocks in two complementary copie
 
 ## 中文
 
-下载后用 Python 3.10 或更新版本运行 `python -IB Three.zip --zh`。如需所有数值，改用 `--json`。解压后可以直接双击 `demo/` 里的三个网页。脚本只用本机标准库，先校验 5 个数据文件与 3 个网页的 SHA-256，再做复算。数据涵盖已记录的实验，没有重新运行模型或传输文件。
+**试用单个示例**　解压后双击 `demo/` 里的网页，浏览器就能离线操作。
+
+**复算三项实验**　下载后用 Python 3.10 或更新版本运行 `python -IB Three.zip --zh`。命令会校验 5 个数据文件与 3 个网页的 SHA-256，复算存档结果，并显示双侧检验对照。如需全部数值，改用 `--json`。脚本只用本机标准库，不会重新运行模型或传输文件。
 
 **Veritas**　只在一科中选两对选项重配。限定每个选项的批次行号不变，且两模型各科得分都不变，剩下 39,676 次有向调整。以 5% 为阈值，单侧精确 McNemar 检验有 49 次跨线，双侧有 54 次，两组没有重合。上表的两行只重配了 52 道生物学题，统计范围都是全部 1,000 题。条件零假设下，分歧独立且两个方向等可能，单侧取偏向 FP32 的含端点尾概率，双侧取较小尾概率的两倍，最大为 1。检验用分数精确比较。示例经过事后筛选，各次调整会重复使用同一道题，仅用于展示判断的敏感性。
+
+**为什么两组没有重合？**　这些调整前后，仅 FP32 答对的题数 b 始终多于仅 INT8 答对的题数 c，双侧 p 值恰好是单侧的两倍。按严格的 p < 0.05 判断，要同时跨过两道线，单侧 p 值必须一端低于 0.025，另一端至少为 0.05。39,676 次调整中有 35,510 次单侧 p 值不变。[变化幅度最大](test_spacing.py)的是经济学的 777 → 828，(b, c) 从 (122, 99) 变为 (119, 96)，单侧 p 值仅变了 **0.00270117**。
 
 **BylineScope**　假设两表使用同一批题，每题等权且只计对错。分别枚举每个任务和总准确率允许的答对题数，再看分项能否相加得到总数。21 行中有 20 行相容。余下一行，6 个任务合计允许 10,754 至 10,755 题，25,282 题的 42.51% 允许 10,747 至 10,748 题。两边都接受舍入边界，最小差距仍有 6 题。42.54% 是模拟输入。若样本或权重不同，需按实际口径重新核算。
 
@@ -48,6 +56,7 @@ Reconstruct the ranges from intact neighboring blocks in two complementary copie
 ```sh
 python -IB review.py
 python -IB test_review.py
+python -IB test_spacing.py
 ```
 
 A checkout includes the five numerical inputs. To build the kit, save the three original HTML files specified in [sources.json](sources.json) under their listed names in a local `demo/` folder. Run `python -IB bundle.py`. The builder verifies their bytes and does not download files.

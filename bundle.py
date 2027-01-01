@@ -18,7 +18,7 @@ def build(root):
     review.inputs(root)
     sources = json.loads((root / "sources.json").read_bytes())
     members = ["__main__.py", "review.py", "payload.py", "test_review.py",
-               "sources.json", "REPLAY.md", "NOTICE.md"]
+               "test_spacing.py", "sources.json", "REPLAY.md", "NOTICE.md"]
     for name in sources:
         members.append(("demo/" if name.endswith(".html") else "data/") + name)
     out = root / "Three.zip"
